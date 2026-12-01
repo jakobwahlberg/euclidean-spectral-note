@@ -3,7 +3,7 @@
 A short note on OpenAI's paper [Euclidean geometry in the asymptotic spectrum of tensors](https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) (24 Nov 2026). It proposes an explicit formula for the paper's prices on three sites, and from it a checkable prediction: the W-tensor on a unit equilateral triangle costs 1.5·h(1/3) ≈ 1.377. A competing reading gives 1.5. The note asks specialists which, if either, is right.
 
 - [note.md](note.md): the note (claims, sources, and four questions)
-- [code/checks.py](code/checks.py): reproduces every number in the note (`python3 code/checks.py`, needs numpy and scipy)
+- [checks.py](checks.py): reproduces every number in the note (`python3 code/checks.py`, needs numpy and scipy)
 
 ## About this
 
