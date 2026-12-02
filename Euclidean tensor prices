@@ -1,0 +1,194 @@
+# Euclidean tensor prices and a process framework: connections, checks and open questions
+
+Dec 2, 2026 · @Jakob
+
+## Summary
+
+On 24 November 2026 OpenAI published a preprint, "Euclidean geometry in the asymptotic spectrum of tensors". It proves that tensors placed at points in space can be given consistent "prices" that follow Euclidean distance. It does not write down a formula for those prices.
+
+This note collects what came out of reading that preprint alongside an independent, informal framework the author has been developing. It has three parts:
+
+1. **A concrete formula for three points**, built from existing mathematics, with a prediction that can be checked: a particular tensor (the W-tensor) on a triangle with sides of length 1 costs 1.377.
+2. **Checks on that formula.** It reproduces the two prices the preprint does state, and it passes every geometric condition the preprint says a valid price must meet.
+3. **Seven points of contact with the framework**, each with its status. Some fit, one fits only in part, and two are places where the framework falls short of the preprint.
+
+**What is not claimed.** The formula is not shown to be the price the preprint constructs. The preprint proves existence, not uniqueness, so there may be no single such price. The framework is not peer-reviewed physics or mathematics. The author is not a specialist, and the work was done with the help of AI assistants. The links between the framework and the preprint are interpretations, most of them proposed by the assistant, and are marked as such.
+
+The formula and its checks stand or fall on their own. A reader who has no interest in the framework can read sections 2, 4, 5 and 7 and skip the rest.
+
+## Background: what the preprint does and leaves open
+
+A tensor here is a piece of shared structure with several "legs". Each leg sits at a point in space. The preprint asks what it costs to hold such a structure across those points, when holding one bit between two points costs the distance between them.
+
+**What it states.**
+
+- A bit shared between two points costs their distance.
+- A bit shared among several points costs the *mean width* of the shape they span. For a triangle that is half its perimeter: 1.5 for a triangle with sides of length 1.
+- A point placed inside the shape spanned by the others adds no cost.
+- For every other tensor a consistent price exists.
+
+**What it leaves open.**
+
+- **No formula.** The prices are built from objects called spectral points, and these are shown to exist by a limiting argument and a proof by contradiction (its sections 7 to 16). The only explicit ones it names are simple rank counts.
+- **No uniqueness.** It shows the shared-bit price is the same in every valid system. It does not say this of any other tensor.
+- **Its own first attempt fails.** The introduction tries the natural idea: cut the points with lines, count what each cut separates, and average. On four corners of a square this gives 3.17 for a pair of crossing wires, where consistency requires exactly 3. The preprint uses this to show a deeper construction is needed.
+
+**Status of the wider claim.** The preprint is one of a set behind OpenAI's claim that the matrix multiplication exponent is exactly 9/4. The upper bound has been reproved independently. The claim of equality was, at the time of writing, the authors' alone and about a week old. Nothing in this note depends on it.
+
+## The framework, as far as it is used here
+
+The framework is the author's own. It describes the world as a process of division, not as a set of objects. Only the pieces used in this note are listed. Quotation marks give the author's wording.
+
+- **The whole cannot remain undivided.** It keeps breaking. The whole itself has no preferred direction and nothing can be measured from it.
+- **A break picks a direction, not a place.** A cut has two sides.
+- **Breaks build structures.** Each part breaks again, so structures grow as lineages with depth. Every part stays connected, through its lineage, to the whole it came from. This connection is called the tether.
+- **A structure has an orientation.** "Primordial break creates orientation that all nodes of that structure need to align with."
+- **Coherence range.** How far a new break can deviate and still become part of the structure. "The orientation is essentially the coherence range, and the tension is how well it aligns."
+- **Equal shares.** Parts not yet told apart share equally.
+- **Joining.** Structures can connect, and connected structures are "one event with several ends": one outcome for all of them, not one each. "Joining is a relaxation between two structures. Where the deepest structure influence more due to it's depth and size."
+- **No action at a distance inside.** "No node acts on another; each node only resolves itself."
+- **Objects.** An object is a process taken as finished.
+
+The translation used throughout, proposed by the assistant: a point in the preprint is a structure; a wire between two points is a tether; a shared label is shared structure; a break is a straight cut through space.
+
+## The three-point formula
+
+Take a tensor with three legs at points a, b and c. Write d for distance and P for the perimeter of the triangle.
+
+**Step 1: a weight for each corner.**
+
+θ\_a = (d(a,b) + d(a,c) − d(b,c)) / P, and the same pattern for b and c.
+
+The three weights are never negative and add up to 1. Each is the share of straight lines crossing the triangle that cut that corner off from the other two.
+
+**Step 2: the price.**
+
+H(T) = (P/2) × the largest value of θ\_a·S\_a + θ\_b·S\_b + θ\_c·S\_c
+
+The maximum runs over the states that can be reached from the tensor by local operations. S\_a, S\_b and S\_c are the entanglement entropies of the three corners in that state, in bits.
+
+**Where it comes from.** The bracket is a known object, the quantum functional of Christandl, Vrana and Zuiddam, which is a valid spectral point for any choice of weights. What is added here is the choice of weights. Among these functionals they are the only weights that give every wire its length.
+
+**The same formula as a sweep.** Pick a direction and slide a line across the triangle. While the line separates one corner from the other two, pay that corner's entropy per unit of distance travelled. Average over all directions and multiply by π/2. This gives the same number, and it is the form that proves convexity (section 5).
+
+**The prediction.** The W-tensor is the three-leg tensor in which exactly one leg is "on". For it the bracket becomes the largest value of θ\_a·h(p\_a) + θ\_b·h(p\_b) + θ\_c·h(p\_c), with the three p's adding to 1 and h the binary entropy.
+
+| Triangle | Weights | Predicted W price | Allowed range |
+| --- | --- | --- | --- |
+| Sides 1, 1, 1 | ⅓, ⅓, ⅓ | 1.377 | 1 to 1.5 |
+| Sides 3, 4, 5 | 0.333, 0.167, 0.500 | 5.593 | 5 to 6 |
+| Sides 1, 1, 1.9 | 0.487, 0.026, 0.487 | 1.912 | 1.9 to 1.95 |
+
+The allowed range holds for any valid price: at least the longest side, because the W-tensor contains a wire between any two of its points, and at most half the perimeter, because it can be obtained from a shared bit. On the equal-sided triangle the prediction is 1.5 × h(⅓), which is also the lowest value any valid price can give this tensor (its asymptotic subrank, a known quantity). So on that triangle the prediction is: the price sits at the floor.
+
+**A rival.** A second candidate, which resolves each direction separately and then averages, gives the W-tensor half the perimeter on every triangle: 1.5 on the equal-sided one, the ceiling. It is not known to be a valid price. The two candidates sit at the two ends of the allowed range.
+
+## What was checked
+
+Every check below was run with its expected result written down first. Wrong expectations are reported as such.
+
+**It reproduces the preprint's stated prices.**
+
+- A wire between a and b: the formula gives (P/2)(θ\_a + θ\_b) = d(a,b).
+- A shared bit on three points: every corner's entropy is 1, so the formula gives P/2.
+
+**It meets the preprint's necessary conditions.** The preprint lists properties every valid price must have.
+
+- **Convex in the positions of the points.** This was expected to fail, because the weights subtract a side length. It did not fail in 7,000 random and near-degenerate placements. A short proof was then found: in the sweep form, the price is built from entropies, and entropy has the property (submodularity) that makes the sweep convex.
+- **Scales with distance and is unchanged by rotations and shifts.** Immediate from the form.
+- **The transport bound**, which limits how much the price can change when a point moves. It holds; the worst ratio found for the W-tensor was 0.81 against a limit of 1.
+
+**The numbers in the table of section 4** were recomputed independently on 2 December 2026 and agree to four digits.
+
+**Where the two candidates agree.** When the three points lie on one line, the W price is forced in every valid system to equal the distance between the outer two. Both candidates give that value.
+
+**What these checks do not show.** Both candidates pass every geometric test. So geometry alone cannot decide between 1.377 and 1.5. The difference is algebraic: the 1.5 candidate fails to multiply correctly if some product of two tensors that cannot be split comes apart into pieces that sit differently across directions. Whether such a product exists on three points is open, and it is a concrete test.
+
+**Not verified.**
+
+- That the 1.377 value holds over every number field, not only the complex numbers, was argued from Strassen's support functionals and stated from memory.
+- The published theorem used in section 6 to rule out four or more points was read in summary only.
+- The check script in the author's repository was extended, but the new routines were never run as part of that script.
+
+## Points of contact with the framework
+
+Seven points, each with its status. "Fits" means the framework's rule, translated as in section 3, gives the preprint's result. Unless marked as the author's, the reading was proposed by the assistant and has not been confirmed by the author.
+
+**1. Breaks as cuts give distance and mean width. Fits.** If breaks are straight cuts falling evenly over all directions, the number of cuts separating two points is proportional to their distance, and the number splitting a set of points is its mean width. These are classical facts (Crofton's formula), and the preprint's own heuristic uses the same idea. A cut through a closed loop crosses it twice, which is why joining three wires into one shared structure halves the cost on a triangle.
+
+**2. Inside the hull is free. Fits in part.** The preprint shows that a point inside the shape spanned by the others costs nothing. This reads naturally as a region where new structure is free. But that region grows when a point is added outside it, while the framework's coherence range only narrows. A reconciliation was proposed (the free region narrows over time down to the hull) and has not been tested outside the framework.
+
+**3. One event, one outcome gives additivity. Fits, with a proof.** The preprint's failed first attempt lets each cut choose separately between two alternatives. The framework says joined things are one event, so the choice is made once for all cuts. On the square example this is the difference between the wrong value and the right one:
+
+| How the choice between the two wires is made | Price |
+| --- | --- |
+| Each cut on its own, two fixed cuts (the preprint's failed attempt) | 3.170 |
+| Once per orientation, then averaged | 3.042 |
+| Once, shared by all orientations | 3.000 |
+| Required by consistency | 3.000 |
+
+That choosing separately can only overcount, with equality in a specific case, was proved and then checked on 20,000 random cases.
+
+**4. Orientation. The author's correction, and what it gives.** An early version of this work treated each structure as having no orientation. The author corrected this: the whole has no orientation, but each structure has one, set by its first break. The correction has an exact counterpart. Cuts aligned with one direction are parallel, and parallel cuts are nested. Nested families of cuts are exactly where the known valid prices are defined. The preprint's mean width, by its definition, is the extent of a shape along one direction, averaged over all directions: one orientation per structure, with no direction preferred overall.
+
+**5. How far a resolution travels decides the price. Proposed; the author's ruling was given as a question.** If the outcome is resolved against the range of orientations a structure spans, the W price on the equal-sided triangle depends on that range:
+
+| Range of orientations resolved against | W price |
+| --- | --- |
+| All (the whole) | 1.377, the floor |
+| One half | 1.429 |
+| One third | 1.465 |
+| One quarter | 1.480 |
+| A single sharp orientation | 1.500, the ceiling |
+
+Only the first row is a proven valid price. The author's account is that the tension from a joining "propagates up the hierarchy of each affected structure", and, asked how far, he answered with a question: "goes to the whole way for both structures?" The framework's statement that every part stays connected to the whole supports that reading, and it selects 1.377. This is the route by which the framework arrives at the formula of section 4.
+
+**6. Trees against cycles. A gap.** Every explicitly known family of valid prices measures wires by a tree-like distance. Three points always fit a tree, which is why three points work. Four corners of a square do not. So the preprint's prices on four or more points are new objects. In the framework's terms, lineage and depth are trees and account for the known prices; what the preprint adds corresponds to joining around a loop. The framework has no rule yet that keeps a loop consistent without choosing a hierarchy. The same two principles that give the three-point formula, applied to four or more points, give something a published theorem shows is not a valid price.
+
+**7. Cancellation. A gap.** The preprint's proofs subtract structures from one another. Every quantity in the framework is non-negative and only adds; its one near-relative is that two full twists undo each other. Sorting the preprint's steps by the tools they use shows the consequence: the framework's kind of reasoning reaches the saving of 1.5 on a triangle, but not the proof that nothing cheaper is possible.
+
+### Tried and dropped
+
+- **"Joining costs half the loop."** True in the plane, false in three dimensions: four points of a regular tetrahedron cost 1.8245, which is not half of any loop.
+- **Depth as a factor in the price.** With positions fixed, the preprint's theorem leaves no room for it. What the framework calls size maps to width, not to the number of points or to depth.
+- **Price as a decay rate.** A model in which shared structure wears out at a rate set by its price held only where the answer was already known. Two of its five predictions failed.
+- **A general formula for any number of points**, by averaging one state over cuts in all directions. Ruled out for four or more points by a published theorem.
+
+## Limits and open questions
+
+**Limits of this note.**
+
+- No specialist has reviewed it.
+- The formula's pieces are known: the quantum functionals (2017), Crofton's formula, and the preprint's own sweep. Putting them together is a short step, so it may be known informally or appear in a companion paper. What is offered here is the specific choice of weights, the convexity result and the prediction.
+- The formula is stated over the complex numbers. The preprint's theorem holds over every field.
+- The framework is informal. Where it "fits", that shows a consistent translation, not that the framework implies the preprint's theorems. Points 6 and 7 of the previous section say where it does not reach.
+
+**What would refute the prediction.** A valid price system in which the W-tensor on the equal-sided unit triangle costs more than 1.377. A lower price is impossible.
+
+**Questions for specialists.**
+
+1. Is the three-point formula known?
+2. Is the price of a general tensor, such as the W-tensor, the same in every valid system, as the shared-bit price is? If so, is it 1.377, 1.5 or in between on the equal-sided unit triangle? If not, which values occur?
+3. Over fields other than the complex numbers, do the edge support functionals of Alman, Li and Pratt, which the preprint cites, give the same weighted values on three points?
+4. Is there a known explicit spectral point on four or more points whose wire prices are Euclidean?
+5. Does a product of two indecomposable three-point tensors ever split into parts whose profiles across directions are not proportional? That would rule out the 1.5 candidate.
+
+**Open on the framework side.**
+
+- A rule for four or more points that composes along each structure's own lineage instead of averaging over everything at once.
+- Whether the parts of a structure realign at once after a joining, or each at its own next break.
+- Whether a tensor can hold anything like a twist that cannot be undone locally.
+
+## Sources
+
+References are given as they appear in the working record of 1 December 2026. They were opened then, except where noted, and were not re-opened for this note.
+
+- OpenAI, "Euclidean geometry in the asymptotic spectrum of tensors", preprint, 24 November 2026: https://github.com/openai/math (folder `preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026`). Read in full.
+- Christandl, Vrana and Zuiddam, quantum functionals: arXiv 1709.07851.
+- Laminar functionals, and the theorem ruling out cut weights that separate two points from two (Thm 3.14): arXiv 2604.18283. The proof was read in summary only.
+- The W-tensor's asymptotic subrank: arXiv 1905.03148, section 1.4.4; the constant also appears in arXiv 2212.01668.
+- Sakabe, Doğan and Walter, support functionals coincide with quantum functionals over the complex numbers: arXiv 2601.21553. Abstract only.
+- Independent proofs of the 9/4 upper bound: arXiv 2611.09716 and arXiv 2610.28627.
+- The author's note for specialists and its check script: https://github.com/jakobwahlberg/euclidean-spectral-note. The repository may not yet contain the revision that adds the convexity result.
+
+The W prices in section 4 were recomputed for this note. All other numbers are taken from the working record
